@@ -70,7 +70,7 @@ public class UnidadEquipoService implements InventarioApi {
         return UnidadEquipoResponse.desde(aplicarEstado(id, request.estado()));
     }
 
-    /** Devuelve las unidades OPERATIVA de la sede; el cruce con reservas llega en la fase 3. */
+    /** Devuelve las unidades OPERATIVA sin reserva activa que se cruce con [desde, hasta). */
     @PreAuthorize("hasRole('SOLICITANTE')")
     @Transactional(readOnly = true)
     public Page<UnidadEquipoResponse> buscarDisponibles(Instant desde, Instant hasta, UUID sedeId, Pageable pageable) {
@@ -78,8 +78,8 @@ public class UnidadEquipoService implements InventarioApi {
             throw new BusinessRuleException("hasta debe ser posterior a desde");
         }
         Page<UnidadEquipo> pagina = sedeId == null
-                ? unidades.findByEstado(EstadoUnidad.OPERATIVA, pageable)
-                : unidades.findByEstadoAndSedeId(EstadoUnidad.OPERATIVA, sedeId, pageable);
+                ? unidades.findLibres(EstadoUnidad.OPERATIVA, desde, hasta, pageable)
+                : unidades.findLibresEnSede(EstadoUnidad.OPERATIVA, sedeId, desde, hasta, pageable);
         return pagina.map(UnidadEquipoResponse::desde);
     }
 
