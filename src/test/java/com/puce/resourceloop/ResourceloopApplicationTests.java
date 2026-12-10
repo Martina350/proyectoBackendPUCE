@@ -1,13 +1,11 @@
 package com.puce.resourceloop;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class ResourceloopApplicationTests {
+/** Verifica que el contexto arranca contra un PostgreSQL real. */
+class ResourceloopApplicationTests extends IntegracionBaseTest {
 
 	@Test
 	void contextLoads() {
 	}
-
 }

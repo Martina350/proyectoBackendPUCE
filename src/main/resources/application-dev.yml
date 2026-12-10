@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    show-sql: true
+logging:
+  level:
+    com.puce.resourceloop: DEBUG
+app:
+  jwt:
+    # Solo para desarrollo: en prod JWT_SECRET es obligatorio.
+    secret: ${JWT_SECRET:secreto-solo-para-desarrollo-local-32-chars}
+  dev:
+    superadmin:
+      email: ${SUPERADMIN_EMAIL:superadmin@resourceloop.local}
+      password: ${SUPERADMIN_PASSWORD:}
