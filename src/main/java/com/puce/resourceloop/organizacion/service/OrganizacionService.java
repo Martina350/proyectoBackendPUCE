@@ -5,6 +5,7 @@ import com.puce.resourceloop.organizacion.dto.OrganizacionRequest;
 import com.puce.resourceloop.organizacion.dto.OrganizacionResponse;
 import com.puce.resourceloop.organizacion.model.Organizacion;
 import com.puce.resourceloop.organizacion.repository.OrganizacionRepository;
+import com.puce.resourceloop.organizacion.repository.SedeRepository;
 import com.puce.resourceloop.shared.error.ConflictException;
 import java.util.Optional;
 import java.util.UUID;
@@ -18,9 +19,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrganizacionService implements OrganizacionApi {
 
     private final OrganizacionRepository repository;
+    private final SedeRepository sedes;
 
-    public OrganizacionService(OrganizacionRepository repository) {
+    public OrganizacionService(OrganizacionRepository repository, SedeRepository sedes) {
         this.repository = repository;
+        this.sedes = sedes;
     }
 
     @PreAuthorize("hasRole('SUPERADMIN')")
@@ -38,6 +41,12 @@ public class OrganizacionService implements OrganizacionApi {
     @Transactional(readOnly = true)
     public boolean existe(UUID id) {
         return repository.existsById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean existeSede(UUID sedeId) {
+        return sedes.existsById(sedeId);
     }
 
     @Override
