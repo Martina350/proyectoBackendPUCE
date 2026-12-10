@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: resourceloop
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/resourceloop}
+    username: ${DB_USER:resourceloop}
+    password: ${DB_PASSWORD:resourceloop}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
