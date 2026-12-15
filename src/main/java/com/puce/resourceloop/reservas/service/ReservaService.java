@@ -148,6 +148,24 @@ public class ReservaService implements ReservaApi {
         return new ReservaResumen(reserva.getId(), reserva.getSolicitanteId(), reserva.getEstado(), unidadIds);
     }
 
+    @Override
+    public void marcarEntregada(UUID id) {
+        cambiarEstadoReserva(id, EstadoReserva.CONFIRMADA, EstadoReserva.ENTREGADA);
+    }
+
+    @Override
+    public void marcarCerrada(UUID id) {
+        cambiarEstadoReserva(id, EstadoReserva.ENTREGADA, EstadoReserva.CERRADA);
+    }
+
+    private void cambiarEstadoReserva(UUID id, EstadoReserva esperado, EstadoReserva nuevo) {
+        Reserva reserva = reservas.findById(id).orElseThrow(() -> new NotFoundException("Reserva no encontrada"));
+        if (reserva.getEstado() != esperado) {
+            throw new BusinessRuleException("La reserva debe estar " + esperado + " y está " + reserva.getEstado());
+        }
+        reserva.setEstado(nuevo);
+    }
+
     /** Si una unidad deja de estar OPERATIVA, sus reservas futuras sin entregar pasan a revisión. */
     @EventListener
     public void alCambiarEstadoDeUnidad(EstadoUnidadCambiado evento) {
