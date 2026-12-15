@@ -92,7 +92,11 @@ class PrestamosTest extends IntegracionBaseTest {
         devolver(a.encargado(), prestamoId, item(u2, "DANADO")).andExpect(status().isCreated())
                 .andExpect(jsonPath("$.estadoReserva").value("CERRADA"))
                 .andExpect(jsonPath("$.items[0].condicion").value("DANADO"));
-        estadoReserva(a, reservaId).andExpect(jsonPath("$.estado").value("CERRADA"));
+        estadoReserva(a, reservaId).andExpect(jsonPath("$.estado").value("CERRADA"))
+                .andExpect(jsonPath("$.items[0].activo").value(false))
+                .andExpect(jsonPath("$.items[1].activo").value(false));
+        // Al cerrarse, el rango queda libre para otra reserva.
+        reservarUnidades(a, u1, u2);
 
         assertThat(eventos.stream(DevolucionRegistrada.class).filter(e -> e.prestamoId().toString().equals(prestamoId)))
                 .extracting(DevolucionRegistrada::completa).containsExactly(false, true);

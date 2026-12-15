@@ -164,6 +164,10 @@ public class ReservaService implements ReservaApi {
             throw new BusinessRuleException("La reserva debe estar " + esperado + " y está " + reserva.getEstado());
         }
         reserva.setEstado(nuevo);
+        if (nuevo == EstadoReserva.CERRADA) {
+            // Al cerrar, el rango queda libre para nuevas reservas.
+            items.findByReservaIds(List.of(id)).forEach(i -> i.setActivo(false));
+        }
     }
 
     /** Si una unidad deja de estar OPERATIVA, sus reservas futuras sin entregar pasan a revisión. */
